@@ -9,7 +9,7 @@
 
 ## 下载
 
-在 [Releases](https://github.com/bfykk/octoo/releases) 下载 `冷月硬件采集-v1.0.zip`，解压后双击 `冷月硬件采集.exe`。
+在 [Releases](https://github.com/bfykk/octoo/releases) 下载 `octoo-1.0.0-windows-x64.zip`，解压后双击 `冷月硬件采集.exe`。
 
 ## 使用
 
