@@ -1,0 +1,42 @@
+冷月硬件采集  v1.0
+=====================================
+
+用途
+  独立采集本机硬件信息，生成「冷月定制（LYEFI）」可直接导入的硬件报告，
+  不需要先打开主程序。
+
+使用方法
+  1. 双击 冷月硬件采集.exe
+  2. 确认「输出目录」（默认 C:\Users\<用户名>\Desktop\冷月硬件报告）
+  3. 点「① 开始检测硬件」，几秒完成，窗口会列出 CPU / 主板 / BIOS / 内存 / 显卡 / 硬盘 / 网卡 / 蓝牙
+  4. （可选）点「② 导出 ACPI 表」——用于「定制 SSDT」功能，直接导出，不需要点确认
+  5. 回到「冷月定制」→ 配置EFI 页 →「导入硬件资料」：
+       - 硬件报告文件：选 输出目录\机型-EFI-代数-CPU\sysInfo.txt
+       - ACPI 目录（如需定制 SSDT）：选 输出目录\机型-EFI-代数-CPU\ACPI
+
+输出结构（文件夹名与冷月定制输出 EFI 的命名格式一致：机型-EFI-代数-CPU）
+  冷月硬件报告\
+    HONOR-BRN-GXXX-EFI-13代-i5-13500H\    同一台机器重复采集会覆盖同名文件夹，换机自动另建
+      sysInfo.txt          硬件报告（UTF-8 JSON，主程序导入时按 UTF-8 解析）
+      ACPI\                44 个左右的 ACPI 表，*.aml，其中正好 1 个 DSDT
+
+命令行长参数（可脚本调用）
+  冷月硬件采集.exe --detect <输出目录>    只采集硬件报告
+  冷月硬件采集.exe --acpi   <输出目录>    只导出 ACPI 表
+
+说明
+  - 采集核心与冷月定制共用同一套工具：tools\sysInfo.exe、tools\acpidump.exe
+  - 请保持 exe 与 tools 目录的相对位置不变，否则会提示“缺少采集程序”
+  - ACPI 导出为普通权限直读，不弹管理员确认；仅在个别系统读不到 ACPI 表时才回退为提权一次
+  - 本机若无 DSDT 导出（部分受限机型），ACPI 功能不可用，硬件报告仍可正常导入
+
+构成
+  冷月硬件采集.exe     主程序（C# WinForms，单文件，无需安装依赖）
+  tools\sysInfo.exe    硬件信息采集
+  tools\acpidump.exe   ACPI 表导出（ACPI Component Architecture，Intel BSD 许可）
+  源码\Program.cs      源码（可用 csc 重新编译，见下）
+
+重新编译
+  C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /platform:x64 /optimize ^
+    /out:冷月硬件采集.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll ^
+    /r:System.Web.Extensions.dll 源码\Program.cs
